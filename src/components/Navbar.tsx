@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
-const navLinks: { label: string; href: string; highlight?: boolean }[] = [
-  { label: "Sylwester", href: "#sylwester", highlight: true },
+const navLinks = [
   { label: "O Nas", href: "#about" },
   { label: "Sale", href: "#halls" },
   { label: "Gastronomia", href: "#gastronomy" },
@@ -12,6 +11,21 @@ const navLinks: { label: string; href: string; highlight?: boolean }[] = [
   { label: "FAQ", href: "#faq" },
   { label: "Kontakt", href: "#contact" },
 ];
+
+
+/** Wyróżniony przycisk „Sylwester” — czarny z złotą ramką, połyskiem i iskierkami */
+const SylwesterButton = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => (
+  <a
+    href="#sylwester"
+    className={`btn-sylwester group ${
+      large ? "px-8 py-4 text-sm" : compact ? "px-3.5 py-2 text-[10px]" : "px-5 py-2.5 text-[11px]"
+    }`}
+  >
+    <Sparkles size={large ? 18 : compact ? 12 : 14} className="text-gold-light transition-transform duration-500 group-hover:rotate-12" />
+    <span>Sylwester</span>
+    {!compact && <span className="text-gold-light font-display normal-case tracking-normal">26/27</span>}
+  </a>
+);
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -47,19 +61,9 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) =>
-              link.highlight ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-white font-body text-[11px] tracking-[0.2em] uppercase font-bold shadow-md hover:bg-black transition-colors duration-300"
-                >
-                  <span className="absolute inset-0 rounded-full bg-gold animate-ping opacity-30" />
-                  <Sparkles size={13} className="relative" />
-                  <span className="relative">{link.label}</span>
-                </a>
-              ) : (
+          <div className="hidden lg:flex items-center">
+            <div className="flex items-center gap-8">
+              {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -67,36 +71,31 @@ const Navbar = () => {
                 >
                   {link.label}
                 </a>
-              )
-            )}
+              ))}
+            </div>
+            {/* Separator między menu a przyciskiem Sylwester */}
+            <span className="w-px h-7 bg-black/15 mx-8" aria-hidden="true" />
+            <SylwesterButton />
           </div>
 
-          {/* Mobile: wyróżniony Sylwester + przycisk menu */}
-          <div className="md:hidden flex items-center gap-3 z-50">
-          {!mobileOpen && (
-            <a
-              href="#sylwester"
-              className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold text-white font-body text-[10px] tracking-[0.15em] uppercase font-bold shadow-md"
+          {/* Mobile: przycisk Sylwester + menu */}
+          <div className="lg:hidden flex items-center gap-4 z-50">
+            {!mobileOpen && <SylwesterButton compact />}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="text-black p-2"
+              aria-label="Menu"
             >
-              <span className="absolute inset-0 rounded-full bg-gold animate-ping opacity-30" />
-              <Sparkles size={12} className="relative" />
-              <span className="relative">Sylwester</span>
-            </a>
-          )}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="text-black p-2"
-          >
-            {mobileOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-              </svg>
-            )}
-          </button>
+              {mobileOpen ? (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
       </motion.nav>
@@ -110,6 +109,14 @@ const Navbar = () => {
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
             className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8"
           >
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              onClick={() => setMobileOpen(false)}
+            >
+              <SylwesterButton large />
+            </motion.div>
+            <div className="gold-line w-24 my-2" />
             {navLinks.map((link, i) => (
               <motion.a
                 key={link.href}
@@ -117,14 +124,9 @@ const Navbar = () => {
                 onClick={() => setMobileOpen(false)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className={
-                  link.highlight
-                    ? "inline-flex items-center gap-3 px-7 py-3 rounded-full bg-gold text-white font-display text-3xl font-medium shadow-md"
-                    : "font-display text-3xl text-black hover:text-gold transition-colors font-medium"
-                }
+                transition={{ delay: (i + 1) * 0.1 }}
+                className="font-display text-3xl text-black hover:text-gold transition-colors font-medium"
               >
-                {link.highlight && <Sparkles size={22} />}
                 {link.label}
               </motion.a>
             ))}
