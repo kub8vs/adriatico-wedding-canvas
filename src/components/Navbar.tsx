@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles } from "lucide-react";
 
 const navLinks = [
   { label: "O Nas", href: "#about" },
@@ -9,23 +8,10 @@ const navLinks = [
   { label: "Menu", href: "#menu" },
   { label: "Ogród", href: "#garden" },
   { label: "FAQ", href: "#faq" },
+  { label: "Sylwester", href: "#sylwester" },
   { label: "Kontakt", href: "#contact" },
 ];
 
-
-/** Wyróżniony przycisk „Sylwester” — czarny z złotą ramką, połyskiem i iskierkami */
-const SylwesterButton = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => (
-  <a
-    href="#sylwester"
-    className={`btn-sylwester group ${
-      large ? "px-8 py-4 text-sm" : compact ? "px-3.5 py-2 text-[10px]" : "px-5 py-2.5 text-[11px]"
-    }`}
-  >
-    <Sparkles size={large ? 18 : compact ? 12 : 14} className="text-gold-light transition-transform duration-500 group-hover:rotate-12" />
-    <span>Sylwester</span>
-    {!compact && <span className="text-gold-light font-display normal-case tracking-normal">26/27</span>}
-  </a>
-);
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -61,7 +47,7 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden md:flex items-center">
             <div className="flex items-center gap-8">
               {navLinks.map((link) => (
                 <a
@@ -73,14 +59,10 @@ const Navbar = () => {
                 </a>
               ))}
             </div>
-            {/* Separator między menu a przyciskiem Sylwester */}
-            <span className="w-px h-7 bg-black/15 mx-8" aria-hidden="true" />
-            <SylwesterButton />
           </div>
 
-          {/* Mobile: przycisk Sylwester + menu */}
-          <div className="lg:hidden flex items-center gap-4 z-50">
-            {!mobileOpen && <SylwesterButton compact />}
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center gap-4 z-50">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="text-black p-2"
@@ -109,14 +91,6 @@ const Navbar = () => {
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
             className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              onClick={() => setMobileOpen(false)}
-            >
-              <SylwesterButton large />
-            </motion.div>
-            <div className="gold-line w-24 my-2" />
             {navLinks.map((link, i) => (
               <motion.a
                 key={link.href}
@@ -124,7 +98,7 @@ const Navbar = () => {
                 onClick={() => setMobileOpen(false)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: (i + 1) * 0.1 }}
+                transition={{ delay: i * 0.1 }}
                 className="font-display text-3xl text-black hover:text-gold transition-colors font-medium"
               >
                 {link.label}

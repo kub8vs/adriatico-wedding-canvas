@@ -82,16 +82,26 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* Przycisk CTA */}
-        <motion.a
-          href="#about"
+        {/* Przyciski CTA — jednakowej szerokości, jeden pod drugim */}
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="mt-10 sm:mt-16 font-body text-[10px] sm:text-[11px] tracking-[0.3em] sm:tracking-[0.4em] uppercase border-2 border-black px-8 sm:px-12 py-4 sm:py-5 text-black font-bold hover:bg-black hover:text-white transition-all duration-500 whitespace-nowrap"
+          className="mt-10 sm:mt-16 flex flex-col items-stretch gap-3 sm:gap-4"
         >
-          Odkryj Naszą Historię
-        </motion.a>
+          <a
+            href="#about"
+            className="text-center font-body text-[10px] sm:text-[11px] tracking-[0.3em] sm:tracking-[0.4em] uppercase border-2 border-black px-8 sm:px-12 py-4 sm:py-5 text-black font-bold hover:bg-black hover:text-white transition-all duration-500 whitespace-nowrap"
+          >
+            Odkryj Naszą Historię
+          </a>
+          <a
+            href="#sylwester"
+            className="text-center font-body text-[10px] sm:text-[11px] tracking-[0.3em] sm:tracking-[0.4em] uppercase border-2 border-[#5C3A21] bg-[#5C3A21] px-8 sm:px-12 py-4 sm:py-5 text-white font-bold hover:bg-[#3E2716] hover:border-[#3E2716] transition-all duration-500 whitespace-nowrap"
+          >
+            Sylwester 2026/2027
+          </a>
+        </motion.div>
       </div>
 
       {/* Scroll Indicator */}
