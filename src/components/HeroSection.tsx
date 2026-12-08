@@ -51,14 +51,14 @@ const HeroSection = () => {
           </p>
 
           {/* 
-            ZMIANA: clamp(4.5rem, 10vw, 10.5rem)
-            - 4.5rem: duży i czytelny na telefonach (z zachowaniem ciasnego rozstawu liter)
+            ZMIANA: clamp(2.25rem, 12vw, 10.5rem)
+            - 2.25rem / 12vw: na telefonach napis mieści się w jednej linii
             - 10vw: płynne, stabilne skalowanie
             - 10.5rem: zmniejszony, lżejszy i bardziej prestiżowy rozmiar na komputerach
           */}
           <h1 
-            style={{ fontSize: "clamp(4.5rem, 10vw, 10.5rem)" }}
-            className="font-display tracking-tight md:tracking-[0.15em] leading-none mb-4 text-black font-medium drop-shadow-sm uppercase break-words block w-full px-2"
+            style={{ fontSize: "clamp(2.25rem, 12vw, 10.5rem)" }}
+            className="font-display tracking-tight md:tracking-[0.15em] leading-none mb-4 text-black font-medium drop-shadow-sm uppercase whitespace-nowrap block w-full px-2"
           >
             ADRIATICO
           </h1>
