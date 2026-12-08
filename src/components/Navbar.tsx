@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
+  { label: "Sylwester", href: "#sylwester" },
   { label: "O Nas", href: "#about" },
   { label: "Sale", href: "#halls" },
   { label: "Gastronomia", href: "#gastronomy" },

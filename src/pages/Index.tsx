@@ -7,6 +7,7 @@ import MenuSection from "@/components/MenuSection";
 import GardenSection from "@/components/GardenSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
+import SylwesterSection from "@/components/SylwesterSection";
 import GallerySection from "@/components/GallerySection";
 
 const Index = () => {
@@ -14,6 +15,7 @@ const Index = () => {
     <div className="bg-white min-h-screen">
       <Navbar />
       <HeroSection />
+      <SylwesterSection />
       <AboutSection />
       <HallsSection />
       <GastronomySection />
